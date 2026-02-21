@@ -6,7 +6,7 @@ import projectfeb1.Config.Entity.Student;
 
 public class StudentMapper {
     public static StudentResponse studentResponse(Student student){
-        return StudentResponse.Builder()
+        return StudentResponse.builder()
                 .id(student.getId())
                 .name(student.getName())
                 .email(student.getEmail())

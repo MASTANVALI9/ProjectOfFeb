@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import projectfeb1.Config.exception.ResourceNotFoundException;
 import projectfeb1.Config.mapper.StudentMapper;
 
 import java.util.List;
@@ -50,7 +51,7 @@ private final StudentRepository studentRepository;
     public StudentResponse createStudent(StudentRequest studentRequest){
         if(studentRepository.existsByEmail(studentRequest.getEmail())){
            log.warn("the user is already registered: {}", studentRequest.getEmail());
-           throw new RuntimeException("user already Registered");
+           throw new ResourceNotFoundException("user already Registered: "+studentRequest.getEmail());
         }
         Student student = new Student();
         student.setName((studentRequest.getName()));
@@ -84,5 +85,6 @@ private final StudentRepository studentRepository;
 
      return StudentMapper.studentResponse(updatedStudent);
     }
+    
     }
 
