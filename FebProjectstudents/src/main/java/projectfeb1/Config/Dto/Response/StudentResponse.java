@@ -1,5 +1,6 @@
 package projectfeb1.Config.Dto.Response;
 
+import jdk.jshell.Snippet;
 import lombok.*;
 
 @Data
@@ -13,4 +14,6 @@ public class StudentResponse {
     private String name;
     private String email;
     private int age;
+
+
 }

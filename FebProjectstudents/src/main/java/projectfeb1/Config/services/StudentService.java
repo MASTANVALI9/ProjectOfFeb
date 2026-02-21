@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import projectfeb1.Config.mapper.StudentMapper;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,15 +32,10 @@ private final StudentRepository studentRepository;
     @Override
     public List<StudentResponse> getAllStudents() {
      log.info("fetching all students data using getall ");
-        List<Student> student = studentRepository.findAll();
+        List<Student> studentList = studentRepository.findAll();
 
-        return student.stream()
-                .map(students -> StudentResponse.builder()
-                .id(students.getId())
-                .name(students.getName())
-                .email(students.getEmail())
-                .age(students.getAge())
-                .build()).toList();
+        return studentList.stream()
+                .map(StudentMapper::studentResponse).toList();
         }
     @Override
     public StudentResponse getStudentById(Long id){
@@ -47,12 +43,7 @@ private final StudentRepository studentRepository;
      Student student = studentRepository.findById(id)
              .orElseThrow(()-> new RuntimeException("Employee not found"));
 
-     return StudentResponse.builder()
-             .id(student.getId())
-             .name(student.getName())
-             .email(student.getEmail())
-             .age(student.getAge())
-             .build();
+        return StudentMapper.studentResponse(student);
 
     }
     @Override
@@ -67,12 +58,7 @@ private final StudentRepository studentRepository;
         student.setAge(studentRequest.getAge());
         Student savedStudent = studentRepository.save(student);
         log.info("Successfully registered new student: {}", studentRequest.getEmail());
-        return StudentResponse.builder()
-                .id(savedStudent.getId())
-                .name(savedStudent.getName())
-                .email(savedStudent.getEmail())
-                .age(savedStudent.getAge())
-                .build();
+        return StudentMapper.studentResponse(student);
     }
     public StudentResponse getByemail(String email){
         log.info("Fetching the student by email {}", email);
@@ -83,11 +69,7 @@ private final StudentRepository studentRepository;
                 });
 
         log.info("student found successfully: {}", email);
-        return StudentResponse.builder()
-                .id(student.getId())
-                .name(student.getName())
-                .email(student.getEmail())
-                .age(student.getAge()).build();
+        return StudentMapper.studentResponse(student);
     }
     public StudentResponse updateStudent(Long id,StudentRequest studentRequest){
      log.info("updating student details at updatestudent.......");
@@ -100,12 +82,7 @@ private final StudentRepository studentRepository;
 
      log.info("the user details is updated now successfully {} ",id);
 
-     return StudentResponse.builder()
-             .id(updatedStudent.getId())
-                     .name(updatedStudent.getName())
-                     .email(updatedStudent.getEmail())
-                     .age(updatedStudent.getAge()
-             ).build();
+     return StudentMapper.studentResponse(updatedStudent);
     }
     }
 
